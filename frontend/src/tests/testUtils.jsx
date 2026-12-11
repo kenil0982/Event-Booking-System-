@@ -7,7 +7,7 @@ export const routerFuture = { v7_startTransition: true, v7_relativeSplatPath: tr
 export const regularUser = { id: 'u1', name: 'Jane Doe', email: 'jane@example.com', role: 'USER' };
 export const adminUser = { id: 'a1', name: 'Admin', email: 'admin@example.com', role: 'ADMIN' };
 
-export function renderWithProviders(ui, { route = '/', path, user = null } = {}) {
+export function renderWithProviders(ui, { route = '/', path, user = null, extraRoutes = {} } = {}) {
   if (user) {
     localStorage.setItem('etb_auth', JSON.stringify({ token: 'test-token', user }));
   }
@@ -17,6 +17,9 @@ export function renderWithProviders(ui, { route = '/', path, user = null } = {})
         {path ? (
           <Routes>
             <Route path={path} element={ui} />
+            {Object.entries(extraRoutes).map(([p, el]) => (
+              <Route key={p} path={p} element={el} />
+            ))}
             <Route path="*" element={<div>Redirected</div>} />
           </Routes>
         ) : (
