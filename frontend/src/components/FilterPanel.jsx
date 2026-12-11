@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { validateFilters } from '../utils/validation';
+import { CATEGORIES } from '../utils/categories';
 import FormField from './FormField';
 
-export const CATEGORIES = ['Music', 'Conference', 'Comedy', 'Sports', 'Theatre', 'Art', 'Food', 'Workshop'];
+export { CATEGORIES };
 
 const empty = { venue: '', category: '', startDate: '', endDate: '', minPrice: '', maxPrice: '' };
 

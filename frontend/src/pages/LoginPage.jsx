@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import LoginForm from '../components/LoginForm';
+import AuthShowcase from '../components/AuthShowcase';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../services/api';
 
@@ -28,6 +29,7 @@ export default function LoginPage() {
 
   return (
     <div className="auth-page">
+      <AuthShowcase />
       <section className="card auth-card">
         <h1>Welcome back</h1>
         <p className="muted">Log in to book tickets and manage your bookings.</p>

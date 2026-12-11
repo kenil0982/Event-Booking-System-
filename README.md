@@ -55,7 +55,7 @@ backend/
     tests/           integration + unit tests
 frontend/
   src/
-    components/      reusable UI (EventCard, BookingModal, FilterPanel, ...)
+    components/      reusable UI (EventCard, HeroSearch, CategoryTiles, CityCards, BookingModal, ...)
     context/         AuthContext
     hooks/           useAsync
     pages/           user pages + pages/admin
@@ -147,7 +147,7 @@ Log in with the admin account from your `.env` to access the **Admin** area, or 
 ```bash
 cd backend && npm test               # 127 tests against a real PostgreSQL test database
 cd backend && npm run test:coverage  # coverage report (thresholds enforced in jest.config.js)
-cd frontend && npm test              # 118 React Testing Library tests
+cd frontend && npm test              # 138 React Testing Library tests
 cd frontend && npm run test:coverage
 ```
 
@@ -158,7 +158,7 @@ The backend test suite migrates the test database automatically (`src/tests/glob
 | Suite | Tests | Statements | Branches | Functions | Lines |
 | --- | --- | --- | --- | --- | --- |
 | Backend | 127 passed | **95.44%** | 85.07% | 97.80% | 95.73% |
-| Frontend | 118 passed | **95.52%** | 88.64% | 95.65% | 96.90% |
+| Frontend | 138 passed | **96.01%** | 87.66% | 96.41% | 97.34% |
 
 Coverage thresholds are enforced: backend statements/functions/lines 80%, branches 70%; frontend statements/functions/lines 80%, branches 75%.
 
@@ -220,6 +220,11 @@ Errors use a consistent shape: `{ "message": "...", "errors": [{ "field": "...",
 ---
 
 ## Screenshots
+
+The UI uses a bright, image-first design: a dark photo hero with a large search box, colourful
+"Explore by vibe" category tiles, emoji category tabs, image-led event cards with save buttons,
+city shortcuts and a matching admin panel (welcome banner, coloured stat cards, events-by-category
+chart and thumbnail table).
 
 | | |
 | --- | --- |

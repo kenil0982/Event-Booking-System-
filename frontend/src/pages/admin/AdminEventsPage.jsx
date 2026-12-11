@@ -6,6 +6,7 @@ import LoadingSpinner from '../../components/LoadingSpinner';
 import { useAsync } from '../../hooks/useAsync';
 import { getErrorMessage } from '../../services/api';
 import { eventService } from '../../services/eventService';
+import { getCategoryMeta } from '../../utils/categories';
 import { formatCurrency, formatDateTime } from '../../utils/format';
 
 function AddSeatsForm({ event, onAdd }) {
@@ -118,14 +119,33 @@ export default function AdminEventsPage() {
               {events.map((event) => (
                 <tr key={event.id}>
                   <td data-label="Event">
-                    <strong>{event.name}</strong>
-                    <span className="muted mono small">
-                      {event.eventCode} · {event.category} · {event.venue}
-                    </span>
+                    <div className="table-event">
+                      <span
+                        className="table-thumb"
+                        style={{ '--tile-tint': getCategoryMeta(event.category).tint }}
+                        aria-hidden="true"
+                      >
+                        {event.imageUrl ? <img src={event.imageUrl} alt="" /> : getCategoryMeta(event.category).emoji}
+                      </span>
+                      <div>
+                        <strong>{event.name}</strong>
+                        <span className="muted mono small">
+                          {event.eventCode} · {event.category} · {event.venue}
+                        </span>
+                      </div>
+                    </div>
                   </td>
                   <td data-label="Date">{formatDateTime(event.dateTime)}</td>
                   <td data-label="Price">{formatCurrency(event.ticketPrice)}</td>
-                  <td data-label="Seats">{event.availableSeats}</td>
+                  <td data-label="Seats">
+                    <span
+                      className={`badge ${
+                        event.availableSeats === 0 ? 'badge-muted' : event.availableSeats <= 10 ? 'badge-warning' : 'badge-success'
+                      }`}
+                    >
+                      {event.availableSeats}
+                    </span>
+                  </td>
                   <td data-label="Actions">
                     <div className="row-actions">
                       <AddSeatsForm event={event} onAdd={addSeats} />

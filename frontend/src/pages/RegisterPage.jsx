@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import RegistrationForm from '../components/RegistrationForm';
+import AuthShowcase from '../components/AuthShowcase';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../services/api';
 
@@ -27,6 +28,7 @@ export default function RegisterPage() {
 
   return (
     <div className="auth-page">
+      <AuthShowcase />
       <section className="card auth-card">
         <h1>Create your account</h1>
         <p className="muted">Join EventHub to discover and book events.</p>

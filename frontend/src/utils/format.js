@@ -45,3 +45,37 @@ export function toDateTimeLocal(value) {
   const pad = (n) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
+
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function formatEventDate(value) {
+  const d = new Date(value);
+  const pad = (n) => String(n).padStart(2, '0');
+  const hours = d.getHours();
+  const time = `${pad(hours % 12 || 12)}:${pad(d.getMinutes())} ${hours < 12 ? 'AM' : 'PM'}`;
+  return `${DAYS[d.getDay()]}, ${pad(d.getDate())} ${MONTHS[d.getMonth()]} • ${time}`;
+}
+
+export function formatPriceLabel(price) {
+  return Number(price) === 0 ? 'Free' : formatCurrency(price);
+}
+
+export function getCity(venue) {
+  const parts = String(venue ?? '')
+    .split(',')
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return parts[parts.length - 1] ?? '';
+}
+
+export function groupEventsByCity(events) {
+  const counts = new Map();
+  (events ?? []).forEach((e) => {
+    const city = getCity(e.venue);
+    if (city) counts.set(city, (counts.get(city) ?? 0) + 1);
+  });
+  return [...counts.entries()]
+    .map(([city, count]) => ({ city, count }))
+    .sort((a, b) => b.count - a.count || a.city.localeCompare(b.city));
+}

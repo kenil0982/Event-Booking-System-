@@ -24,12 +24,13 @@ export default function SearchResultsPage() {
 
   return (
     <div className="page">
-      <div className="page-header">
+      <div className="page-banner">
         <div>
           <Link to="/" className="back-link">
             ← All events
           </Link>
           <h1>Search results</h1>
+          <p>Find concerts, comedy, workshops and more by name, venue, date or budget.</p>
         </div>
         <SearchBar initialValue={name} onSearch={(term) => update({ ...filters, name: term })} />
       </div>
