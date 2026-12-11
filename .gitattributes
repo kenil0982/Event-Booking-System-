@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+frontend/src/**/*.jsx linguist-detectable linguist-language=JavaScript
+frontend/src/**/*.js linguist-detectable
+frontend/src/**/*.css linguist-detectable
+frontend/index.html linguist-detectable
+
+**/package-lock.json linguist-generated
+*.png binary
