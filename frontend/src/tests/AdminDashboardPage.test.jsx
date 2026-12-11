@@ -24,6 +24,9 @@ describe('AdminDashboardPage', () => {
     expect(statValue('Sold-out events')).toHaveTextContent('1');
     expect(statValue('Seats available')).toHaveTextContent('40');
     expect(screen.queryByRole('link', { name: 'Past C' })).not.toBeInTheDocument();
+    expect(screen.getByText(/welcome back, admin/i)).toBeInTheDocument();
+    const breakdown = screen.getByRole('list', { name: /events by category/i });
+    expect(breakdown).toHaveTextContent('Music3');
   });
 
   it('shows an empty schedule message', async () => {

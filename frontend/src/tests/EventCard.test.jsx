@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import EventCard from '../components/EventCard';
 import { day, makeEvent, renderWithProviders } from './testUtils';
 
@@ -35,5 +36,22 @@ describe('EventCard', () => {
 
     expect(screen.getByText('Event started')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /booking closed/i })).toBeDisabled();
+  });
+
+  it('shows a friendly date and labels free events', () => {
+    const dateTime = new Date(2030, 0, 8, 10, 0).toISOString();
+    renderWithProviders(<EventCard event={makeEvent({ ticketPrice: 0, dateTime })} />);
+
+    expect(screen.getByText('Free')).toBeInTheDocument();
+    expect(screen.getByText('Tue, 08 Jan • 10:00 AM')).toBeInTheDocument();
+  });
+
+  it('lets the user save an event', async () => {
+    renderWithProviders(<EventCard event={makeEvent()} />);
+
+    const save = screen.getByRole('button', { name: /save rock concert/i });
+    expect(save).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(save);
+    expect(save).toHaveAttribute('aria-pressed', 'true');
   });
 });

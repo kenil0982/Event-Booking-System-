@@ -56,7 +56,7 @@ describe('HomePage', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/search?name=rock');
   });
 
-  it('navigates to search results when applying filters', async () => {
+  it('searches by name and category from the hero', async () => {
     eventService.list.mockResolvedValue([]);
 
     renderWithProviders(<HomePage />, {
@@ -65,9 +65,49 @@ describe('HomePage', () => {
       extraRoutes: { '/search': <LocationProbe /> },
     });
 
-    await userEvent.selectOptions(await screen.findByLabelText(/category/i), 'Comedy');
-    await userEvent.click(screen.getByRole('button', { name: /apply filters/i }));
+    await userEvent.type(await screen.findByRole('searchbox', { name: /search events/i }), 'rock');
+    await userEvent.selectOptions(screen.getByLabelText(/category/i), 'Comedy');
+    await userEvent.click(screen.getByRole('button', { name: /^search$/i }));
 
-    expect(screen.getByTestId('location')).toHaveTextContent('/search?category=Comedy');
+    expect(screen.getByTestId('location')).toHaveTextContent('/search?name=rock&category=Comedy');
+  });
+
+  it('opens a category from the category tiles', async () => {
+    eventService.list.mockResolvedValue([]);
+
+    renderWithProviders(<HomePage />, {
+      user: regularUser,
+      path: '/',
+      extraRoutes: { '/search': <LocationProbe /> },
+    });
+
+    await userEvent.click(await screen.findByRole('link', { name: 'Music' }));
+
+    expect(screen.getByTestId('location')).toHaveTextContent('/search?category=Music');
+  });
+
+  it('filters upcoming events in place with the category tabs', async () => {
+    eventService.list.mockResolvedValue([
+      makeEvent({ id: 'a', name: 'Rock Night', category: 'Music' }),
+      makeEvent({ id: 'b', name: 'Laugh Riot', category: 'Comedy' }),
+    ]);
+
+    renderWithProviders(<HomePage />, { user: regularUser });
+
+    await userEvent.click(await screen.findByRole('button', { name: /comedy/i }));
+
+    expect(screen.getByRole('heading', { name: 'Laugh Riot' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Rock Night' })).not.toBeInTheDocument();
+  });
+
+  it('shows cities to explore', async () => {
+    eventService.list.mockResolvedValue([
+      makeEvent({ id: 'a', venue: 'Dome, Mumbai' }),
+      makeEvent({ id: 'b', venue: 'Club, Mumbai' }),
+    ]);
+
+    renderWithProviders(<HomePage />, { user: regularUser });
+
+    expect(await screen.findByRole('link', { name: /mumbai 2 events/i })).toHaveAttribute('href', '/search?venue=Mumbai');
   });
 });
