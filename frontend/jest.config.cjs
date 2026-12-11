@@ -1,5 +1,6 @@
 /** @type {import('jest').Config} */
 module.exports = {
+  clearMocks: true,
   testEnvironment: 'jsdom',
   roots: ['<rootDir>/src'],
   setupFilesAfterEnv: ['<rootDir>/src/tests/setupTests.js'],
