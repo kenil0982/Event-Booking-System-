@@ -62,6 +62,9 @@ frontend/
     services/        Axios API client and service wrappers
     utils/           formatting and validation helpers
     tests/           React Testing Library tests
+  Dockerfile, nginx.conf
+.github/workflows/   CI pipeline
+docker-compose.yml   db + backend + frontend
 screenshots/         UI screenshots
 prompts/             AI conversation export
 ```
@@ -74,6 +77,20 @@ prompts/             AI conversation export
 
 - Node.js 18+ (developed on Node 24) and npm
 - PostgreSQL 14+ (or Docker)
+
+### Option A – Docker Compose (one command)
+
+```bash
+cp .env.example .env    # set POSTGRES_PASSWORD, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
+docker compose up --build
+```
+
+- App: http://localhost:8080 (nginx serves the React build and proxies `/api` to the backend)
+- API: http://localhost:4000/api
+- The backend container applies migrations and seeds the admin user and sample events on start.
+- `docker compose down -v` stops everything and deletes the database volume.
+
+### Option B – Run locally
 
 ### 1. Database
 
@@ -130,7 +147,7 @@ Log in with the admin account from your `.env` to access the **Admin** area, or 
 ```bash
 cd backend && npm test               # 127 tests against a real PostgreSQL test database
 cd backend && npm run test:coverage  # coverage report (thresholds enforced in jest.config.js)
-cd frontend && npm test              # 99 React Testing Library tests
+cd frontend && npm test              # 118 React Testing Library tests
 cd frontend && npm run test:coverage
 ```
 
@@ -141,9 +158,16 @@ The backend test suite migrates the test database automatically (`src/tests/glob
 | Suite | Tests | Statements | Branches | Functions | Lines |
 | --- | --- | --- | --- | --- | --- |
 | Backend | 127 passed | **95.44%** | 85.07% | 97.80% | 95.73% |
-| Frontend | 99 passed | 81.39% | 80.54% | 78.80% | 81.61% |
+| Frontend | 118 passed | **95.52%** | 88.64% | 95.65% | 96.90% |
 
-Backend coverage thresholds (statements 80%, branches 70%, functions 80%, lines 80%) fail the run if they are not met.
+Coverage thresholds are enforced: backend statements/functions/lines 80%, branches 70%; frontend statements/functions/lines 80%, branches 75%.
+
+### Continuous integration
+
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request:
+
+- **Backend job** – starts a PostgreSQL 16 service, then runs type checking, the full test suite with coverage, and the production build.
+- **Frontend job** – runs the test suite with coverage and the production build.
 
 ### What is tested
 
@@ -233,7 +257,7 @@ More in [`screenshots/`](screenshots).
 
 **Impact on productivity**
 
-AI made it possible to deliver the full stack with 226 automated tests in a single working session. The TDD discipline
+AI made it possible to deliver the full stack with 245 automated tests in a single working session. The TDD discipline
 kept the AI output honest: every behaviour is pinned by a test, so generated code that looked right but was wrong was
 caught immediately. Human review is still recommended for production hardening (rate limiting, refresh tokens,
 payment integration, deployment configuration).

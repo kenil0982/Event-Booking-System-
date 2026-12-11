@@ -71,8 +71,16 @@
 - Visual fixes from the screenshots: emoji brand mark replaced, card image cropping, admin row actions, tablet filter layout.
 - Wrote the README (setup, API, tests, coverage, screenshots, My AI Usage) and this export.
 
+### 8. Follow-up prompt
+
+> Yes go further
+
+- Added tests for the admin create/edit pages, admin dashboard statistics, profile page, search-page navigation and the Axios client/service wrappers. Frontend statement coverage went from 81% to 95%, and an 80% coverage threshold is now enforced.
+- Added a GitHub Actions CI pipeline (backend with a PostgreSQL service, frontend) running type checks, tests with coverage, and production builds.
+- Added Dockerfiles, an nginx config and `docker-compose.yml`. Verified `docker compose up --build` starts the database, migrates and seeds, serves the app on port 8080 and proxies the API.
+
 ### Final results
 - Backend: 127 tests passing, 95.44% statement coverage.
-- Frontend: 99 tests passing, production build succeeds.
+- Frontend: 118 tests passing, 95.52% statement coverage, production build succeeds.
 
 Credentials used locally (`.env`) are not committed: database password, `JWT_SECRET` and the admin password are `<redacted>`.
