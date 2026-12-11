@@ -19,7 +19,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <Link to="/" className="brand" onClick={close}>
-          <span className="brand-mark" aria-hidden="true">🎟</span> EventHub
+          <span className="brand-mark" aria-hidden="true">E</span>EventHub
         </Link>
         <button
           type="button"
