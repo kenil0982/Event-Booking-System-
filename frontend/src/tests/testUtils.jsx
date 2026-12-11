@@ -2,6 +2,8 @@ import { render } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from '../context/AuthContext';
 
+export const routerFuture = { v7_startTransition: true, v7_relativeSplatPath: true };
+
 export const regularUser = { id: 'u1', name: 'Jane Doe', email: 'jane@example.com', role: 'USER' };
 export const adminUser = { id: 'a1', name: 'Admin', email: 'admin@example.com', role: 'ADMIN' };
 
@@ -11,7 +13,7 @@ export function renderWithProviders(ui, { route = '/', path, user = null } = {})
   }
   return render(
     <AuthProvider>
-      <MemoryRouter initialEntries={[route]}>
+      <MemoryRouter initialEntries={[route]} future={routerFuture}>
         {path ? (
           <Routes>
             <Route path={path} element={ui} />
