@@ -10,4 +10,5 @@ module.exports = {
   },
   transform: { '^.+\\.(js|jsx)$': 'babel-jest' },
   collectCoverageFrom: ['src/**/*.{js,jsx}', '!src/main.jsx', '!src/tests/**'],
+  coverageThreshold: { global: { statements: 80, branches: 75, functions: 80, lines: 80 } },
 };

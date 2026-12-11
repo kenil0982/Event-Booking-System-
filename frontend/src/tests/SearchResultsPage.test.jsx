@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import SearchResultsPage from '../pages/SearchResultsPage';
 import { eventService } from '../services/eventService';
 import { makeEvent, regularUser, renderWithProviders } from './testUtils';
@@ -44,5 +45,41 @@ describe('SearchResultsPage', () => {
     });
 
     expect(await screen.findByRole('alert')).toHaveTextContent('End date must be after start date');
+  });
+});
+
+describe('SearchResultsPage navigation', () => {
+  it('keeps active filters when searching by a new name', async () => {
+    eventService.search.mockResolvedValue([]);
+
+    renderWithProviders(<SearchResultsPage />, {
+      user: regularUser,
+      route: '/search?name=rock&category=Music',
+      path: '/search',
+    });
+
+    const box = await screen.findByRole('searchbox', { name: /search events/i });
+    await userEvent.clear(box);
+    await userEvent.type(box, 'jazz');
+    await userEvent.click(screen.getByRole('button', { name: /^search$/i }));
+
+    expect(eventService.search).toHaveBeenLastCalledWith({ category: 'Music', name: 'jazz' });
+  });
+
+  it('applies new filters while keeping the search term, and resets them', async () => {
+    eventService.search.mockResolvedValue([]);
+
+    renderWithProviders(<SearchResultsPage />, {
+      user: regularUser,
+      route: '/search?name=rock',
+      path: '/search',
+    });
+
+    await userEvent.type(await screen.findByLabelText(/min price/i), '100');
+    await userEvent.click(screen.getByRole('button', { name: /apply filters/i }));
+    expect(eventService.search).toHaveBeenLastCalledWith({ name: 'rock', minPrice: '100' });
+
+    await userEvent.click(await screen.findByRole('button', { name: /reset/i }));
+    expect(eventService.search).toHaveBeenLastCalledWith({ name: 'rock' });
   });
 });
