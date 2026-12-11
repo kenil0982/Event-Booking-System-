@@ -7,3 +7,4 @@ export const bookingRoutes = Router();
 bookingRoutes.use(authenticate);
 
 bookingRoutes.get('/me', bookingController.myBookings);
+bookingRoutes.post('/:id/cancel', bookingController.cancel);

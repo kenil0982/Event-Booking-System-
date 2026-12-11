@@ -12,6 +12,14 @@ export interface LockedEventRow {
   date_time: Date;
 }
 
+export interface LockedBookingRow {
+  id: string;
+  user_id: string;
+  event_id: string;
+  tickets: number;
+  status: 'CONFIRMED' | 'CANCELLED';
+}
+
 export const TRANSACTION_OPTIONS = { maxWait: 10_000, timeout: 15_000 };
 
 export const bookingRepository = {
@@ -29,6 +37,16 @@ export const bookingRepository = {
       SELECT id, ticket_price, available_seats, date_time
       FROM events
       WHERE id = ${eventId}::uuid
+      FOR UPDATE`;
+    return rows[0] ?? null;
+  },
+
+  /** Locks the booking row so concurrent cancellations are serialised. */
+  async lockBooking(tx: Prisma.TransactionClient, bookingId: string): Promise<LockedBookingRow | null> {
+    const rows = await tx.$queryRaw<LockedBookingRow[]>`
+      SELECT id, user_id, event_id, tickets, status::text AS status
+      FROM bookings
+      WHERE id = ${bookingId}::uuid
       FOR UPDATE`;
     return rows[0] ?? null;
   },
