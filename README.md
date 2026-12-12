@@ -1,8 +1,10 @@
 # EventHub – Event Ticket Booking System
 
+
 A full-stack event ticket booking platform built with **Test-Driven Development**.
 Users discover, search and book event tickets; administrators manage events and seat inventory.
 Overselling is prevented with PostgreSQL transactions and row-level locking.
+Video link : https://youtu.be/mixUQgChJOs 
 
 | Layer | Technology |
 | --- | --- |
